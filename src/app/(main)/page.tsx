@@ -13,7 +13,7 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
         {COURSES.map((course) => (
           <CourseCard key={course.id} course={course} />
         ))}
