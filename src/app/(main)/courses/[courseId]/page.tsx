@@ -6,7 +6,7 @@ import { notFound, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { CheckCircle, Circle, Lock, ArrowLeft, MoreVertical } from 'lucide-react';
+import { CheckCircle, Circle, Lock, ArrowLeft, MoreVertical, ArrowRight } from 'lucide-react';
 import { useState, useEffect, use } from 'react';
 
 export default function CoursePage({ params }: { params: Promise<{ courseId: string }> }) {
@@ -50,7 +50,7 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
         {course.modules.map((module, index) => {
           const isCompleted = completedModules.has(module.id);
           // For simplicity, we'll just use the first lesson of the first module as the link
-          const firstLesson = course.modules[0]?.lessons[0];
+          const firstLesson = course.modules[index]?.lessons[0];
           if (!firstLesson) return null;
 
           return (
@@ -62,13 +62,9 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
                     <p className="font-semibold">{module.title}</p>
                     <p className="text-sm text-muted-foreground">{module.lessons.length} Lessons</p>
                   </div>
-                  {isCompleted ? (
-                    <CheckCircle className="h-6 w-6 text-blue-500" />
-                  ) : (
-                    // This is a placeholder for not-completed state, as the image does not show one.
-                    // We can add a Circle icon here if needed.
-                    <div className="h-6 w-6" /> 
-                  )}
+                  <Button variant="ghost" size="icon">
+                    <ArrowRight />
+                  </Button>
                 </CardContent>
               </Card>
             </Link>
