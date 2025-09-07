@@ -34,7 +34,7 @@ export function AppSidebar() {
         {state === 'expanded' ? (
            <Link href="/" className="flex items-center gap-2">
             <Icons.logo className="h-7 w-7 text-primary" />
-            <span className="font-headline text-xl font-bold text-primary">Code Conqueror</span>
+            <span className="font-headline text-xl font-bold text-primary">Codebase</span>
           </Link>
         ) : (
           <Icons.logo className="h-7 w-7 text-primary" />
@@ -89,11 +89,11 @@ export function AppSidebar() {
            <div className="flex items-center gap-3 p-2">
                 <Avatar className="h-10 w-10">
                     <AvatarImage src="https://picsum.photos/100/100" alt="User" data-ai-hint="person avatar"/>
-                    <AvatarFallback>CC</AvatarFallback>
+                    <AvatarFallback>C</AvatarFallback>
                 </Avatar>
                 <div className="overflow-hidden group-data-[collapsible=icon]:hidden">
-                    <p className="font-semibold truncate">Code Conqueror</p>
-                    <p className="text-xs text-muted-foreground truncate">pro.user@email.com</p>
+                    <p className="font-semibold truncate">Codebase User</p>
+                    <p className="text-xs text-muted-foreground truncate">user@codebase.com</p>
                 </div>
             </div>
       </SidebarFooter>
