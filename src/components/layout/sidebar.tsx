@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import {
   SidebarHeader,
   SidebarMenu,
@@ -17,9 +17,11 @@ import { Home, Compass, User, Settings, LogOut, Search, BrainCircuit, CheckSquar
 import { Icons } from "../icons";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { SidebarInput } from "../ui/sidebar";
+import { useToast } from "@/hooks/use-toast";
+import { useEffect, useState } from "react";
 
 const mainNav = [
-  { href: "/", label: "Home", icon: Home },
+  { href: "/home", label: "Home", icon: Home },
   { href: "/progress", label: "My Progress", icon: CheckSquare },
   { href: "/personalized-path", label: "AI Path", icon: BrainCircuit },
   { href: "/quiz", label: "Quiz", icon: Award },
@@ -30,15 +32,46 @@ const secondaryNav = [
     { href: "/profile", label: "Profile", icon: User },
 ];
 
+type User = {
+    username: string;
+};
+
 export function AppSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { toast } = useToast();
   const { state } = useSidebar();
+
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    try {
+        const userData = localStorage.getItem("user");
+        if(userData) {
+            setUser(JSON.parse(userData));
+        }
+    } catch(e) {
+        console.error("Failed to parse user data", e);
+    }
+  }, []);
+
+
+  const handleLogout = (e: React.MouseEvent) => {
+    e.preventDefault();
+    try {
+        localStorage.removeItem("user");
+        toast({title: "Logged Out", description: "You have been successfully logged out."});
+        router.push("/login");
+    } catch(e) {
+         toast({title: "Error", description: "Failed to log out. Please try again.", variant: 'destructive'});
+    }
+  };
 
   return (
     <>
       <SidebarHeader className="p-4">
         {state === 'expanded' ? (
-           <Link href="/" className="flex items-center gap-2">
+           <Link href="/home" className="flex items-center gap-2">
             <Icons.logo className="h-7 w-7 text-primary" />
             <span className="font-headline text-xl font-bold text-primary">Codebase</span>
           </Link>
@@ -101,7 +134,7 @@ export function AppSidebar() {
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip={{children: 'Logout', side: 'right'}}>
+              <SidebarMenuButton asChild tooltip={{children: 'Logout', side: 'right'}} onClick={handleLogout}>
                  <Link href="#">
                   <LogOut />
                   <span>Logout</span>
@@ -113,10 +146,10 @@ export function AppSidebar() {
            <div className="flex items-center gap-3 p-2">
                 <Avatar className="h-10 w-10">
                     <AvatarImage src="https://picsum.photos/100/100" alt="User" data-ai-hint="person avatar"/>
-                    <AvatarFallback>C</AvatarFallback>
+                    <AvatarFallback>{user?.username?.[0]?.toUpperCase() ?? 'U'}</AvatarFallback>
                 </Avatar>
                 <div className="overflow-hidden group-data-[collapsible=icon]:hidden">
-                    <p className="font-semibold truncate">Codebase User</p>
+                    <p className="font-semibold truncate">{user?.username ?? 'User'}</p>
                     <p className="text-xs text-muted-foreground truncate">hjha6656@gmail.com</p>
                 </div>
             </div>
