@@ -10,6 +10,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import {googleAI} from '@genkit-ai/googleai';
 import {z} from 'genkit';
 
 // Define the input schema
@@ -23,15 +24,25 @@ export type GenerateLessonContentInput = z.infer<
 
 // Define the output schema for the exercise
 const ExerciseSchema = z.object({
-  problem: z.string().describe('A problem statement for a coding exercise related to the lesson.'),
+  problem: z
+    .string()
+    .describe('A problem statement for a coding exercise related to the lesson.'),
   starterCode: z.string().describe('Starter code for the exercise.'),
   solution: z.string().describe('The correct solution for the exercise.'),
 });
 
 const GenerateLessonContentOutputSchema = z.object({
-  content: z.string().describe('The full educational content for the lesson, formatted in Markdown.'),
-  exercise: ExerciseSchema.describe('An interactive exercise to test the user\'s understanding.'),
-  duration: z.number().describe('An estimated duration in minutes to complete the lesson.'),
+  content: z
+    .string()
+    .describe(
+      'The full educational content for the lesson, formatted in Markdown.'
+    ),
+  exercise: ExerciseSchema.describe(
+    "An interactive exercise to test the user's understanding."
+  ),
+  duration: z
+    .number()
+    .describe('An estimated duration in minutes to complete the lesson.'),
 });
 export type GenerateLessonContentOutput = z.infer<
   typeof GenerateLessonContentOutputSchema
@@ -42,6 +53,7 @@ const lessonGeneratorPrompt = ai.definePrompt({
   name: 'lessonGeneratorPrompt',
   input: {schema: GenerateLessonContentInputSchema},
   output: {schema: GenerateLessonContentOutputSchema},
+  model: googleAI.model('gemini-2.5-flash'),
   prompt: `You are an expert curriculum developer for a software engineering learning platform. Your task is to generate the content for a specific lesson within a course.
 
 Generate the lesson content, an interactive exercise, and an estimated duration for the following lesson:
