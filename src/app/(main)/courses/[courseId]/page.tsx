@@ -1,19 +1,42 @@
+
+"use client";
+
 import { COURSES } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { CheckCircle, Circle } from 'lucide-react';
+import { CheckCircle, Circle, Lock } from 'lucide-react';
+import { useState, useEffect } from 'react';
 
 export default function CoursePage({ params }: { params: { courseId: string } }) {
   const course = COURSES.find((c) => c.id === params.courseId);
+
+  const [completedLessons, setCompletedLessons] = useState(new Set<string>());
+
+  useEffect(() => {
+    // On component mount, load completed lessons from localStorage
+    try {
+      const completed = localStorage.getItem(`completed_${params.courseId}`);
+      if (completed) {
+        setCompletedLessons(new Set(JSON.parse(completed)));
+      }
+    } catch (e) {
+      console.error("Could not load completed lessons.", e);
+    }
+  }, [params.courseId]);
 
   if (!course) {
     notFound();
   }
   
-  // Mock completed lessons
-  const completedLessons = new Set(['1']);
+  const isLessonUnlocked = (lessonIndex: number): boolean => {
+    if (lessonIndex === 0) {
+      return true;
+    }
+    const previousLesson = course.lessons[lessonIndex - 1];
+    return completedLessons.has(previousLesson.id);
+  };
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -31,26 +54,37 @@ export default function CoursePage({ params }: { params: { courseId: string } })
       <Card>
         <CardContent className="p-0">
           <ul className="divide-y">
-            {course.lessons.length > 0 ? course.lessons.map((lesson, index) => (
-              <li key={lesson.id}>
-                <Link href={`/courses/${course.id}/${lesson.id}`} className="block transition-colors hover:bg-muted/50">
+            {course.lessons.length > 0 ? course.lessons.map((lesson, index) => {
+              const unlocked = isLessonUnlocked(index);
+              const completed = completedLessons.has(lesson.id);
+              return (
+              <li key={lesson.id} className={!unlocked ? 'opacity-50' : ''}>
+                <Link 
+                  href={unlocked ? `/courses/${course.id}/${lesson.id}?completed=${completed}` : '#'}
+                  className={`block transition-colors ${unlocked ? 'hover:bg-muted/50' : 'cursor-not-allowed'}`}
+                  aria-disabled={!unlocked}
+                  tabIndex={!unlocked ? -1 : undefined}
+                  onClick={(e) => !unlocked && e.preventDefault()}
+                >
                   <div className="flex items-center justify-between p-4">
                     <div className="flex items-center gap-4">
-                       {completedLessons.has(lesson.id) ? (
+                       {completed ? (
                         <CheckCircle className="h-6 w-6 text-green-500" />
-                      ) : (
+                      ) : unlocked ? (
                         <Circle className="h-6 w-6 text-muted-foreground" />
+                      ) : (
+                        <Lock className="h-6 w-6 text-muted-foreground" />
                       )}
                       <div>
                         <p className="font-medium">Lesson {index + 1}: {lesson.title}</p>
                         <p className="text-sm text-muted-foreground">{lesson.duration} min</p>
                       </div>
                     </div>
-                    <Button variant="outline" size="sm">Start</Button>
+                    <Button variant="outline" size="sm" disabled={!unlocked}>Start</Button>
                   </div>
                 </Link>
               </li>
-            )) : (
+            )}) : (
               <li className="p-6 text-center text-muted-foreground">30 lessons coming soon!</li>
             )}
           </ul>

@@ -1,12 +1,13 @@
+
 "use client";
 
 import { COURSES } from '@/lib/data';
-import { notFound, useRouter } from 'next/navigation';
+import { notFound, useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight, CheckCircle } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { CodeEditor } from '@/components/code-editor';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
 export default function LessonPage({ params }: { params: { courseId: string; lessonId: string } }) {
@@ -15,9 +16,20 @@ export default function LessonPage({ params }: { params: { courseId: string; les
   const lessonIndex = course?.lessons.findIndex((l) => l.id === params.lessonId);
   
   const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const { toast } = useToast();
+
   const [code, setCode] = useState(lesson?.exercise.starterCode || '');
-  const [isCompleted, setIsCompleted] = useState(false);
+  
+  // Lesson completion state
+  const completedParam = searchParams.get('completed');
+  const [isCompleted, setIsCompleted] = useState(completedParam === 'true');
+
+  useEffect(() => {
+    setIsCompleted(completedParam === 'true');
+  }, [completedParam]);
+
 
   if (!course || !lesson || lessonIndex === undefined) {
     notFound();
@@ -41,12 +53,28 @@ export default function LessonPage({ params }: { params: { courseId: string; les
   };
 
   const handleMarkAsComplete = () => {
-    setIsCompleted(true);
-    toast({
-        title: "Lesson Completed!",
-        description: "You've marked this lesson as complete.",
-    });
-    // In a real app, you would save this state to a database
+    if (!isCompleted) {
+      setIsCompleted(true);
+      toast({
+          title: "Lesson Completed!",
+          description: "You've marked this lesson as complete. The next lesson is unlocked.",
+      });
+      
+      const newSearchParams = new URLSearchParams(searchParams.toString());
+      newSearchParams.set('completed', 'true');
+      router.replace(`${pathname}?${newSearchParams.toString()}`);
+      
+      // In a real app, you would save this state to a database
+      // For this prototype, we'll use a simple client-side mechanism.
+      // We'll add the completed lesson ID to localStorage
+      try {
+        const completed = new Set(JSON.parse(localStorage.getItem(`completed_${course.id}`) || '[]'));
+        completed.add(lesson.id);
+        localStorage.setItem(`completed_${course.id}`, JSON.stringify(Array.from(completed)));
+      } catch (e) {
+        console.error("Could not update lesson completion status.", e);
+      }
+    }
   };
   
   const goToNextLesson = () => {
@@ -100,7 +128,7 @@ export default function LessonPage({ params }: { params: { courseId: string; les
             <CodeEditor value={code} onChange={setCode} />
             <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-between">
                 <Button onClick={handleRunCode} className="bg-accent hover:bg-accent/90 text-accent-foreground">Run Code</Button>
-                <Button onClick={handleMarkAsComplete} variant="outline" disabled={isCompleted}>
+                <Button onClick={handleMarkAsComplete} variant={isCompleted ? "default" : "outline"} disabled={isCompleted}>
                     {isCompleted ? <><CheckCircle className="mr-2 h-4 w-4"/> Completed</> : "Mark as Complete"}
                 </Button>
             </div>
@@ -110,3 +138,4 @@ export default function LessonPage({ params }: { params: { courseId: string; les
     </div>
   );
 }
+
