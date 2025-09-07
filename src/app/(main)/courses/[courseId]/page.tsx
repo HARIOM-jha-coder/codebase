@@ -7,24 +7,25 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { CheckCircle, Circle, Lock } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, use } from 'react';
 
-export default function CoursePage({ params }: { params: { courseId: string } }) {
-  const course = COURSES.find((c) => c.id === params.courseId);
+export default function CoursePage({ params }: { params: Promise<{ courseId: string }> }) {
+  const { courseId } = use(params);
+  const course = COURSES.find((c) => c.id === courseId);
 
   const [completedLessons, setCompletedLessons] = useState(new Set<string>());
 
   useEffect(() => {
     // On component mount, load completed lessons from localStorage
     try {
-      const completed = localStorage.getItem(`completed_${params.courseId}`);
+      const completed = localStorage.getItem(`completed_${courseId}`);
       if (completed) {
         setCompletedLessons(new Set(JSON.parse(completed)));
       }
     } catch (e) {
       console.error("Could not load completed lessons.", e);
     }
-  }, [params.courseId]);
+  }, [courseId]);
 
   if (!course) {
     notFound();
