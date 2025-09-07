@@ -188,4 +188,3 @@ export default function LessonPage({ params }: { params: { courseId: string; les
     </div>
   );
 }
-
