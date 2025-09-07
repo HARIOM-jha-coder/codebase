@@ -12,16 +12,24 @@ export interface Lesson {
   };
 }
 
-export interface Course {
+export interface LessonModule {
   id: string;
   title: string;
+  Icon: React.ElementType;
+  lessons: Lesson[];
+}
+
+export interface Course {
+  id: string;
+  title:string;
   description: string;
   Icon: LucideIcon | ((props: any) => JSX.Element);
-  lessons: Lesson[];
+  modules: LessonModule[];
   category: 'Web' | 'App' | 'Database';
   color?: string;
   image?: string;
 }
+
 
 export interface QuizQuestion {
   question: string;

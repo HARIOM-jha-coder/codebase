@@ -1,3 +1,11 @@
+import { Rocket, Code, Shapes, Box, Layout, ListVideo } from 'lucide-react';
+
+const ModuleIcon = ({ icon: Icon, className, ...props }: { icon: React.ElementType, className?: string }) => (
+    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-600 text-white">
+        <Icon className="h-6 w-6" />
+    </div>
+);
+
 export const Icons = {
   logo: (props: React.SVGProps<SVGSVGElement>) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -70,31 +78,13 @@ export const Icons = {
     </svg>
   ),
   html: (props: React.SVGProps<SVGSVGElement>) => (
-     <svg viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <path d="M10 0 L0 10 L10 110 L50 125 L90 110 L100 10 L90 0 Z" fill="#E44D26"/>
-      <path d="M50 115 L50 10 L90 18 L82 105 L50 115 Z" fill="#F16529"/>
-      <path d="M50 35 L28 35 L30 20 L70 20 L68 35 L50 35 Z" fill="#EBEBEB"/>
-      <path d="M50 50 L31 50 L32 40 L50 40 L50 50 Z" fill="#EBEBEB"/>
-      <path d="M50 65 L48 65 L46 55 L34 55 L35 68 L50 72 L50 65 Z" fill="#EBEBEB"/>
-      <path d="M50 85 L50 92 L40 89 L38 80 L25 80 L26 95 L50 102 L50 85 Z" fill="#EBEBEB"/>
-      <path d="M50 35 L70 35 L68 20 L50 20 L50 35 Z" fill="white"/>
-      <path d="M50 50 L68 50 L67 40 L50 40 L50 50 Z" fill="white"/>
-      <path d="M50 65 L66 65 L65 55 L50 55 L50 65 Z" fill="white"/>
-      <path d="M50 85 L50 92 L60 89 L62 80 L75 80 L74 68 L50 72 L50 85 Z" fill="white"/>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" {...props}>
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
     </svg>
   ),
   css: (props: React.SVGProps<SVGSVGElement>) => (
-    <svg viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <path d="M10 0 L0 10 L10 110 L50 125 L90 110 L100 10 L90 0 Z" fill="#1572B6"/>
-      <path d="M50 115 L50 10 L90 18 L82 105 L50 115 Z" fill="#33A9DC"/>
-      <path d="M50 35 L28 35 L30 20 L70 20 L68 35 L50 35 Z" fill="#EBEBEB"/>
-      <path d="M50 50 L31 50 L32 40 L50 40 L50 50 Z" fill="#EBEBEB"/>
-      <path d="M50 65 L48 65 L46 55 L34 55 L35 68 L50 72 L50 65 Z" fill="#EBEBEB"/>
-      <path d="M50 85 L50 92 L40 89 L38 80 L25 80 L26 95 L50 102 L50 85 Z" fill="#EBEBEB"/>
-      <path d="M50 35 L70 35 L68 20 L50 20 L50 35 Z" fill="white"/>
-      <path d="M50 50 L68 50 L67 40 L50 40 L50 50 Z" fill="white"/>
-      <path d="M50 65 L66 65 L65 55 L50 55 L50 65 Z" fill="white"/>
-      <path d="M50 85 L50 92 L60 89 L62 80 L75 80 L74 68 L50 72 L50 85 Z" fill="white"/>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" {...props}>
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
     </svg>
   ),
   javascript: (props: React.SVGProps<SVGSVGElement>) => (
@@ -108,5 +98,11 @@ export const Icons = {
         <path fill="#41B883" d="M204.8,0,128,133.12,51.2,0H0L128,220.16,256,0Z"/>
         <path fill="#34495E" d="M204.8,0,128,133.12,51.2,0H102.4L128,44.032,153.6,0Z"/>
     </svg>
-  )
+  ),
+  gettingStarted: (props: React.ComponentProps<typeof ModuleIcon>) => <ModuleIcon icon={Rocket} {...props} />,
+  formatting: (props: React.ComponentProps<typeof ModuleIcon>) => <ModuleIcon icon={Code} {...props} />,
+  attributes: (props: React.ComponentProps<typeof ModuleIcon>) => <ModuleIcon icon={Shapes} {...props} />,
+  elements: (props: React.ComponentProps<typeof ModuleIcon>) => <ModuleIcon icon={Box} {...props} />,
+  layout: (props: React.ComponentProps<typeof ModuleIcon>) => <ModuleIcon icon={Layout} {...props} />,
+  multimedia: (props: React.ComponentProps<typeof ModuleIcon>) => <ModuleIcon icon={ListVideo} {...props} />,
 };

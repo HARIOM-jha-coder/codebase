@@ -1,30 +1,45 @@
 import { Dna, Braces, Database, Gem } from 'lucide-react';
-import type { Course, Lesson } from '@/lib/types';
+import type { Course, LessonModule } from '@/lib/types';
 import { Icons } from '@/components/icons';
 
-const generateLessons = (courseTitle: string, count: number): Lesson[] => {
-  const lessons: Lesson[] = [];
-  const lessonTitles = [
-    'Getting Started', 'Core Concepts', 'Advanced Techniques', 'Building a Project', 'Best Practices',
-    'Syntax and Basic Constructs', 'Data Structures', 'Functions and Modules', 'Object-Oriented Programming', 'Error Handling and Debugging',
-    'DOM Manipulation', 'Events', 'Asynchronous JavaScript', 'ES6+ Features', 'Working with APIs',
-    'Component Basics', 'State and Props', 'Lifecycle Methods', 'Hooks', 'Styling in React',
-    'State Management', 'Middleware', 'Async Actions', 'Redux Toolkit', 'Connecting with React',
-    'Setting up a Server', 'Routing', 'Middleware', 'Working with Databases', 'Deployment',
-    'Framework Introduction', 'Controllers and Routing', 'Services and Dependency Injection', 'Database Integration', 'Authentication',
-    'Data Modeling', 'CRUD Operations', 'Querying Data', 'Indexing and Performance', 'Aggregation Framework',
-    'Relational Database Concepts', 'SQL Fundamentals', 'Advanced Queries', 'Transactions', 'Database Design'
-  ];
-
+const generateLessons = (moduleId: string, count: number) => {
+  const lessons = [];
   for (let i = 1; i <= count; i++) {
     lessons.push({
-      id: `${i}`,
-      title: `${lessonTitles[(i - 1) % lessonTitles.length]} - Part ${Math.ceil(i / lessonTitles.length)}`,
-      duration: Math.floor(Math.random() * 16) + 5, // Random duration between 5 and 20
+      id: `${moduleId}-lesson-${i}`,
+      title: `Lesson ${i}`,
+      duration: Math.floor(Math.random() * 16) + 15,
     });
   }
   return lessons;
 };
+
+const htmlModules: LessonModule[] = [
+  { id: 'html-1', title: 'Getting Started', Icon: Icons.gettingStarted, lessons: generateLessons('html-1', 4) },
+  { id: 'html-2', title: 'Formatting', Icon: Icons.formatting, lessons: generateLessons('html-2', 5) },
+  { id: 'html-3', title: 'Attributes', Icon: Icons.attributes, lessons: generateLessons('html-3', 6) },
+  { id: 'html-4', title: 'Elements', Icon: Icons.elements, lessons: generateLessons('html-4', 4) },
+  { id: 'html-5', title: 'Layout', Icon: Icons.layout, lessons: generateLessons('html-5', 5) },
+  { id: 'html-6', title: 'Multimedia', Icon: Icons.multimedia, lessons: generateLessons('html-6', 6) },
+];
+
+
+const createGenericModules = (courseId: string, moduleCount: number): LessonModule[] => {
+  const titles = ['Getting Started', 'Core Concepts', 'Advanced Techniques', 'Building a Project', 'Best Practices', 'Advanced Topics'];
+  const icons = [Icons.gettingStarted, Icons.formatting, Icons.attributes, Icons.elements, Icons.layout, Icons.multimedia];
+  const modules: LessonModule[] = [];
+  for (let i = 1; i <= moduleCount; i++) {
+    const moduleId = `${courseId}-${i}`;
+    modules.push({
+      id: moduleId,
+      title: titles[(i-1)%titles.length],
+      Icon: icons[(i-1)%icons.length],
+      lessons: generateLessons(moduleId, Math.floor(Math.random() * 3) + 4),
+    });
+  }
+  return modules;
+};
+
 
 export const COURSES: Course[] = [
   {
@@ -33,7 +48,7 @@ export const COURSES: Course[] = [
     description: 'Learn the fundamental building block of the web.',
     Icon: Icons.html,
     category: 'Web',
-    lessons: generateLessons('HTML', 30),
+    modules: htmlModules,
     color: '#E44D26',
   },
   {
@@ -42,7 +57,7 @@ export const COURSES: Course[] = [
     description: 'Style your web pages and bring your designs to life.',
     Icon: Icons.css,
     category: 'Web',
-    lessons: generateLessons('CSS', 30),
+    modules: createGenericModules('css', 6),
     color: '#1572B6',
   },
   {
@@ -51,7 +66,7 @@ export const COURSES: Course[] = [
     description: 'Add interactivity and logic to your applications.',
     Icon: Icons.javascript,
     category: 'Web',
-    lessons: generateLessons('JavaScript', 30),
+    modules: createGenericModules('javascript', 6),
     color: '#F0DB4F',
   },
   {
@@ -60,7 +75,7 @@ export const COURSES: Course[] = [
     description: 'Build powerful user interfaces with this popular library.',
     Icon: Icons.react,
     category: 'Web',
-    lessons: generateLessons('React', 30),
+    modules: createGenericModules('react', 6),
     color: '#61DAFB',
   },
     {
@@ -69,7 +84,7 @@ export const COURSES: Course[] = [
     description: 'The progressive framework for building user interfaces.',
     Icon: Icons.vue,
     category: 'Web',
-    lessons: generateLessons('Vue.js', 30),
+    modules: createGenericModules('vue', 6),
     color: '#4FC08D',
   },
   {
@@ -78,7 +93,7 @@ export const COURSES: Course[] = [
     description: "Manage your application's state with predictability.",
     Icon: Icons.redux,
     category: 'Web',
-    lessons: generateLessons('Redux', 30),
+    modules: createGenericModules('redux', 6),
     color: '#764ABC',
   },
   {
@@ -87,7 +102,7 @@ export const COURSES: Course[] = [
     description: 'Build scalable network applications with JavaScript.',
     Icon: Icons.node,
     category: 'Web',
-    lessons: generateLessons('Node.js', 30),
+    modules: createGenericModules('node', 6),
     color: '#339933',
   },
   {
@@ -96,7 +111,7 @@ export const COURSES: Course[] = [
     description: 'A minimal and flexible Node.js web application framework.',
     Icon: Icons.express,
     category: 'Web',
-    lessons: generateLessons('Express', 30),
+    modules: createGenericModules('express', 6),
     color: '#000000',
   },
   {
@@ -105,7 +120,7 @@ export const COURSES: Course[] = [
     description: 'A progressive Node.js framework for building efficient, reliable and scalable server-side applications.',
     Icon: Icons.nest,
     category: 'Web',
-    lessons: generateLessons('NestJS', 30),
+    modules: createGenericModules('nest', 6),
     color: '#E0234E',
   },
   {
@@ -114,7 +129,7 @@ export const COURSES: Course[] = [
     description: 'A versatile language for web, data science, and more.',
     Icon: Icons.python,
     category: 'App',
-    lessons: generateLessons('Python', 30),
+    modules: createGenericModules('python', 6),
     color: '#3776AB',
   },
   {
@@ -123,7 +138,7 @@ export const COURSES: Course[] = [
     description: 'Master this popular NoSQL database for modern apps.',
     Icon: Database,
     category: 'Database',
-    lessons: generateLessons('MongoDB', 30),
+    modules: createGenericModules('mongodb', 6),
     color: '#47A248',
   },
   {
@@ -132,7 +147,7 @@ export const COURSES: Course[] = [
     description: "The world's most advanced open source relational database.",
     Icon: Icons.postgresql,
     category: 'Database',
-    lessons: generateLessons('PostgreSQL', 30),
+    modules: createGenericModules('postgresql', 6),
     color: '#336791',
   },
   {
@@ -141,7 +156,7 @@ export const COURSES: Course[] = [
     description: 'A dynamic, open source language focused on simplicity.',
     Icon: Gem,
     category: 'App',
-    lessons: generateLessons('Ruby', 30),
+    modules: createGenericModules('ruby', 6),
     color: '#CC342D',
   },
 ];

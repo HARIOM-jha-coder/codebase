@@ -15,12 +15,14 @@ import type { GenerateLessonContentOutput } from '@/ai/flows/lesson-generator';
 import { Skeleton } from '@/components/ui/skeleton';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import type { Lesson } from '@/lib/types';
 
 
 export default function LessonPage({ params }: { params: { courseId: string; lessonId: string } }) {
   const course = COURSES.find((c) => c.id === params.courseId);
-  const lessonInfo = course?.lessons.find((l) => l.id === params.lessonId);
-  const lessonIndex = course?.lessons.findIndex((l) => l.id === params.lessonId);
+  const allLessons = course?.modules.flatMap(m => m.lessons) ?? [];
+  const lessonInfo = allLessons.find(l => l.id === params.lessonId);
+  const lessonIndex = allLessons.findIndex(l => l.id === params.lessonId);
   
   const router = useRouter();
   const pathname = usePathname();
@@ -33,7 +35,9 @@ export default function LessonPage({ params }: { params: { courseId: string; les
   const [generate, { loading }] = useFlow(generateLessonContent, {
       onSuccess: (data) => {
           setLessonContent(data);
-          setCode(data.exercise.starterCode);
+          if (data.exercise?.starterCode) {
+            setCode(data.exercise.starterCode);
+          }
       },
       onError: (err) => {
         toast({
@@ -61,7 +65,7 @@ export default function LessonPage({ params }: { params: { courseId: string; les
   }, [course?.id, lessonInfo?.id]);
 
 
-  if (!course || !lessonInfo || lessonIndex === undefined) {
+  if (!course || !lessonInfo || lessonIndex === -1) {
     notFound();
   }
 
@@ -96,9 +100,9 @@ export default function LessonPage({ params }: { params: { courseId: string; les
       router.replace(`${pathname}?${newSearchParams.toString()}`);
       
       try {
-        const completed = new Set(JSON.parse(localStorage.getItem(`completed_${course.id}`) || '[]'));
+        const completed = new Set(JSON.parse(localStorage.getItem(`completed_lessons_${course.id}`) || '[]'));
         completed.add(lessonInfo.id);
-        localStorage.setItem(`completed_${course.id}`, JSON.stringify(Array.from(completed)));
+        localStorage.setItem(`completed_lessons_${course.id}`, JSON.stringify(Array.from(completed)));
       } catch (e) {
         console.error("Could not update lesson completion status.", e);
       }
@@ -106,15 +110,15 @@ export default function LessonPage({ params }: { params: { courseId: string; les
   };
   
   const goToNextLesson = () => {
-    if (lessonIndex < course.lessons.length - 1) {
-      const nextLesson = course.lessons[lessonIndex + 1];
+    if (lessonIndex < allLessons.length - 1) {
+      const nextLesson = allLessons[lessonIndex + 1];
       router.push(`/courses/${course.id}/${nextLesson.id}`);
     }
   };
 
   const goToPrevLesson = () => {
     if (lessonIndex > 0) {
-      const prevLesson = course.lessons[lessonIndex - 1];
+      const prevLesson = allLessons[lessonIndex - 1];
       router.push(`/courses/${course.id}/${prevLesson.id}`);
     }
   };
@@ -131,7 +135,7 @@ export default function LessonPage({ params }: { params: { courseId: string; les
             <Button variant="outline" size="icon" onClick={goToPrevLesson} disabled={lessonIndex === 0}>
                 <ArrowLeft className="h-4 w-4" />
             </Button>
-            <Button variant="outline" size="icon" onClick={goToNextLesson} disabled={lessonIndex === course.lessons.length - 1 || !isCompleted}>
+            <Button variant="outline" size="icon" onClick={goToNextLesson} disabled={lessonIndex === allLessons.length - 1 || !isCompleted}>
                 <ArrowRight className="h-4 w-4" />
             </Button>
         </div>
