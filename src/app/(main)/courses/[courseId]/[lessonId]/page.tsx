@@ -2,7 +2,7 @@
 "use client";
 
 import { COURSES } from '@/lib/data';
-import { notFound, useRouter, useSearchParams, usePathname } from 'next/navigation';
+import { notFound, useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight, CheckCircle, Loader2 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -26,8 +26,6 @@ export default function LessonPage({ params }: { params: Promise<{ courseId: str
   const lessonIndex = allLessons.findIndex(l => l.id === lessonId);
   
   const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
   const { toast } = useToast();
 
   const [code, setCode] = useState('');
@@ -36,17 +34,30 @@ export default function LessonPage({ params }: { params: Promise<{ courseId: str
 
   
   // Lesson completion state
-  const completedParam = searchParams.get('completed');
-  const [isCompleted, setIsCompleted] = useState(completedParam === 'true');
+  const [isCompleted, setIsCompleted] = useState(false);
 
   useEffect(() => {
-    setIsCompleted(completedParam === 'true');
-  }, [completedParam]);
+    // Check initial completion status from localStorage
+    if (course?.id && lessonInfo?.id) {
+        try {
+            const completed = new Set(JSON.parse(localStorage.getItem(`completed_lessons_${course.id}`) || '[]'));
+            if (completed.has(lessonInfo.id)) {
+                setIsCompleted(true);
+            } else {
+                setIsCompleted(false);
+            }
+        } catch (e) {
+            console.error("Could not read lesson completion status.", e);
+        }
+    }
+  }, [course?.id, lessonInfo?.id]);
+
 
   useEffect(() => {
     if(course && lessonInfo) {
       setLoading(true);
       setLessonContent(null);
+      
       generateLessonContent({courseTitle: course.title, lessonTitle: lessonInfo.title})
         .then((data) => {
             setLessonContent(data);
@@ -67,20 +78,6 @@ export default function LessonPage({ params }: { params: Promise<{ courseId: str
         });
     }
   }, [course?.id, lessonInfo?.id, toast]);
-
-
-  useEffect(() => {
-    // Only run on client
-    if (isCompleted) {
-        try {
-          const completed = new Set(JSON.parse(localStorage.getItem(`completed_lessons_${course?.id}`) || '[]'));
-          completed.add(lessonInfo?.id);
-          localStorage.setItem(`completed_lessons_${course?.id}`, JSON.stringify(Array.from(completed)));
-        } catch (e) {
-          console.error("Could not update lesson completion status.", e);
-        }
-    }
-  }, [isCompleted, course?.id, lessonInfo?.id]);
 
 
   if (!course || !lessonInfo || lessonIndex === -1) {
@@ -106,17 +103,26 @@ export default function LessonPage({ params }: { params: Promise<{ courseId: str
   };
 
   const handleMarkAsComplete = () => {
-    if (isCompleted) return;
+    if (isCompleted || !course?.id || !lessonInfo?.id) return;
 
     setIsCompleted(true);
-    toast({
-        title: "Lesson Completed!",
-        description: "You've marked this lesson as complete. The next lesson is unlocked.",
-    });
-    
-    const newSearchParams = new URLSearchParams(searchParams.toString());
-    newSearchParams.set('completed', 'true');
-    router.replace(`${pathname}?${newSearchParams.toString()}`);
+    try {
+        const completed = new Set(JSON.parse(localStorage.getItem(`completed_lessons_${course.id}`) || '[]'));
+        completed.add(lessonInfo.id);
+        localStorage.setItem(`completed_lessons_${course.id}`, JSON.stringify(Array.from(completed)));
+        toast({
+            title: "Lesson Completed!",
+            description: "You've marked this lesson as complete. The next lesson is unlocked.",
+        });
+    } catch (e) {
+        console.error("Could not update lesson completion status.", e);
+        toast({
+            title: "Error",
+            description: "Could not save your progress. Please try again.",
+            variant: 'destructive'
+        });
+        setIsCompleted(false); // Revert state if saving fails
+    }
   };
   
   const goToNextLesson = () => {
@@ -181,7 +187,7 @@ export default function LessonPage({ params }: { params: Promise<{ courseId: str
             ): (
                 <Skeleton className="h-4 w-full mt-2" />
             )}
-          </Header>
+          </CardHeader>
           <CardContent>
             {lessonContent?.exercise.starterCode ? (
                 <CodeEditor value={code} onChange={setCode} />
