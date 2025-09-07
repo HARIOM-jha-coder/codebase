@@ -1,9 +1,9 @@
 import { Dna, Braces, Database, Gem } from 'lucide-react';
-import type { Course, QuizQuestion } from '@/lib/types';
+import type { Course, Lesson } from '@/lib/types';
 import { Icons } from '@/components/icons';
 
-const generateLessons = (courseTitle: string, count: number) => {
-  const lessons = [];
+const generateLessons = (courseTitle: string, count: number): Lesson[] => {
+  const lessons: Lesson[] = [];
   const lessonTitles = [
     'Getting Started', 'Core Concepts', 'Advanced Techniques', 'Building a Project', 'Best Practices',
     'Syntax and Basic Constructs', 'Data Structures', 'Functions and Modules', 'Object-Oriented Programming', 'Error Handling and Debugging',
@@ -19,7 +19,8 @@ const generateLessons = (courseTitle: string, count: number) => {
   for (let i = 1; i <= count; i++) {
     lessons.push({
       id: `${i}`,
-      title: `${lessonTitles[(i - 1) % lessonTitles.length]} - Part ${Math.ceil(i/lessonTitles.length)}`,
+      title: `${lessonTitles[(i - 1) % lessonTitles.length]} - Part ${Math.ceil(i / lessonTitles.length)}`,
+      duration: Math.floor(Math.random() * 16) + 5, // Random duration between 5 and 20
     });
   }
   return lessons;
