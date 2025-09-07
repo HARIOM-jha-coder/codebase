@@ -13,6 +13,8 @@ import { useFlow } from '@genkit-ai/next/client';
 import { generateLessonContent } from '@/ai/flows/lesson-generator';
 import type { GenerateLessonContentOutput } from '@/ai/flows/lesson-generator';
 import { Skeleton } from '@/components/ui/skeleton';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 
 export default function LessonPage({ params }: { params: { courseId: string; lessonId: string } }) {
@@ -97,7 +99,7 @@ export default function LessonPage({ params }: { params: { courseId: string; les
         const completed = new Set(JSON.parse(localStorage.getItem(`completed_${course.id}`) || '[]'));
         completed.add(lessonInfo.id);
         localStorage.setItem(`completed_${course.id}`, JSON.stringify(Array.from(completed)));
-      } catch (e) => {
+      } catch (e) {
         console.error("Could not update lesson completion status.", e);
       }
     }
@@ -140,7 +142,7 @@ export default function LessonPage({ params }: { params: { courseId: string; les
           <CardHeader>
             <CardTitle>Lesson Content</CardTitle>
           </CardHeader>
-          <CardContent className="prose prose-sm max-w-none text-foreground">
+          <CardContent className="prose prose-sm dark:prose-invert max-w-none prose-pre:bg-muted prose-pre:text-foreground">
              {loading && !lessonContent ? (
                 <div className="space-y-4">
                   <Skeleton className="h-4 w-full" />
@@ -151,7 +153,7 @@ export default function LessonPage({ params }: { params: { courseId: string; les
                   <Skeleton className="h-4 w-[50%]" />
                 </div>
             ) : (
-                 <p>{lessonContent?.content}</p>
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{lessonContent?.content ?? ''}</ReactMarkdown>
             )}
           </CardContent>
         </Card>
