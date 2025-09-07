@@ -1,5 +1,6 @@
 
 'use client';
+import { useState, useEffect } from 'react';
 import { CourseCard } from '@/components/course-card';
 import { COURSES } from '@/lib/data';
 import type { Course } from '@/lib/types';
@@ -11,7 +12,24 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 
+type User = {
+    username: string;
+};
+
 export default function DashboardPage() {
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    try {
+        const userData = localStorage.getItem("user");
+        if(userData) {
+            setUser(JSON.parse(userData));
+        }
+    } catch(e) {
+        console.error("Failed to parse user data", e);
+    }
+  }, []);
+  
   const coursesByCategory = COURSES.reduce(
     (acc, course) => {
       if (!acc[course.category]) {
@@ -27,8 +45,11 @@ export default function DashboardPage() {
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
         <h1 className="font-headline text-3xl font-bold tracking-tight md:text-4xl">
-          Learn Programming
+          Hi, {user?.username ?? 'Learner'}!
         </h1>
+        <p className="text-muted-foreground">
+          Welcome back. Let's get started.
+        </p>
       </div>
 
       <div className="flex flex-col gap-8">
