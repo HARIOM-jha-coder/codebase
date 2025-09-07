@@ -1,45 +1,38 @@
 import Link from 'next/link';
 import type { Course } from '@/lib/types';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
-import { Progress } from '@/components/ui/progress';
+import { Card, CardContent } from '@/components/ui/card';
+import Image from 'next/image';
 
 interface CourseCardProps {
   course: Course;
 }
 
 export function CourseCard({ course }: CourseCardProps) {
-  const completedLessons = 0; // Static for now
-  const totalLessons = course.lessons.length > 0 ? course.lessons.length : 30; // Use 30 as default if no lessons are defined yet.
-  const progress = totalLessons > 0 ? (completedLessons / totalLessons) * 100 : 0;
-
   return (
-    <Card className="flex h-full flex-col transition-all hover:shadow-lg">
-      <CardHeader className="flex flex-row items-center gap-4">
-        <course.Icon className="h-16 w-16" />
-        <div>
-          <CardTitle className="font-headline text-xl">{course.title}</CardTitle>
-          <CardDescription>{course.description}</CardDescription>
-        </div>
-      </CardHeader>
-      <CardContent className="flex-grow">
-         {totalLessons > 0 && (
-            <div className="flex flex-col gap-2">
-                <Progress value={progress} aria-label={`${progress.toFixed(0)}% complete`} />
-                <p className="text-sm text-muted-foreground">
-                    {completedLessons} / {totalLessons} lessons
-                </p>
+    <Link href={`/courses/${course.id}`}>
+      <Card
+        className="relative flex h-48 min-h-full flex-col justify-end overflow-hidden rounded-lg p-6 text-white transition-all hover:scale-105 hover:shadow-lg"
+      >
+        {course.image && (
+           <Image
+            src={course.image}
+            alt={course.title}
+            fill
+            className="absolute inset-0 z-0 object-cover"
+            data-ai-hint={`${course.title.toLowerCase()} abstract`}
+          />
+        )}
+        <div
+          className="absolute inset-0 z-10"
+          style={{ backgroundColor: course.color, opacity: 0.6 }}
+        />
+        <div className="relative z-20 flex flex-col justify-end h-full">
+            <course.Icon className="h-10 w-10 mb-2" />
+            <div>
+              <h3 className="font-headline text-xl font-bold">{course.title}</h3>
             </div>
-         )}
-      </CardContent>
-      <CardFooter>
-        <Button asChild className="w-full">
-          <Link href={`/courses/${course.id}`}>
-            Start Learning <ArrowRight className="ml-2 h-4 w-4" />
-          </Link>
-        </Button>
-      </CardFooter>
-    </Card>
+        </div>
+      </Card>
+    </Link>
   );
 }

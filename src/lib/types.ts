@@ -19,6 +19,8 @@ export interface Course {
   Icon: LucideIcon | ((props: any) => JSX.Element);
   lessons: Lesson[];
   category: 'Web' | 'Game' | 'App';
+  color?: string;
+  image?: string;
 }
 
 export interface QuizQuestion {
