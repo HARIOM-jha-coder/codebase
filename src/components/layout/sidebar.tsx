@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -116,7 +117,7 @@ export function AppSidebar() {
                 </Avatar>
                 <div className="overflow-hidden group-data-[collapsible=icon]:hidden">
                     <p className="font-semibold truncate">Codebase User</p>
-                    <p className="text-xs text-muted-foreground truncate">user@codebase.com</p>
+                    <p className="text-xs text-muted-foreground truncate">hjha6656@gmail.com</p>
                 </div>
             </div>
       </SidebarFooter>
