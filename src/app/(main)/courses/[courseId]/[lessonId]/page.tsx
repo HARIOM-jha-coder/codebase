@@ -66,8 +66,21 @@ export default function LessonPage({ params }: { params: Promise<{ courseId: str
             setLoading(false);
         });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [course?.id, lessonInfo?.id]);
+  }, [course?.id, lessonInfo?.id, toast]);
+
+
+  useEffect(() => {
+    // Only run on client
+    if (isCompleted) {
+        try {
+          const completed = new Set(JSON.parse(localStorage.getItem(`completed_lessons_${course?.id}`) || '[]'));
+          completed.add(lessonInfo?.id);
+          localStorage.setItem(`completed_lessons_${course?.id}`, JSON.stringify(Array.from(completed)));
+        } catch (e) {
+          console.error("Could not update lesson completion status.", e);
+        }
+    }
+  }, [isCompleted, course?.id, lessonInfo?.id]);
 
 
   if (!course || !lessonInfo || lessonIndex === -1) {
@@ -93,25 +106,17 @@ export default function LessonPage({ params }: { params: Promise<{ courseId: str
   };
 
   const handleMarkAsComplete = () => {
-    if (!isCompleted) {
-      setIsCompleted(true);
-      toast({
-          title: "Lesson Completed!",
-          description: "You've marked this lesson as complete. The next lesson is unlocked.",
-      });
-      
-      const newSearchParams = new URLSearchParams(searchParams.toString());
-      newSearchParams.set('completed', 'true');
-      router.replace(`${pathname}?${newSearchParams.toString()}`);
-      
-      try {
-        const completed = new Set(JSON.parse(localStorage.getItem(`completed_lessons_${course.id}`) || '[]'));
-        completed.add(lessonInfo.id);
-        localStorage.setItem(`completed_lessons_${course.id}`, JSON.stringify(Array.from(completed)));
-      } catch (e) {
-        console.error("Could not update lesson completion status.", e);
-      }
-    }
+    if (isCompleted) return;
+
+    setIsCompleted(true);
+    toast({
+        title: "Lesson Completed!",
+        description: "You've marked this lesson as complete. The next lesson is unlocked.",
+    });
+    
+    const newSearchParams = new URLSearchParams(searchParams.toString());
+    newSearchParams.set('completed', 'true');
+    router.replace(`${pathname}?${newSearchParams.toString()}`);
   };
   
   const goToNextLesson = () => {
@@ -176,7 +181,7 @@ export default function LessonPage({ params }: { params: Promise<{ courseId: str
             ): (
                 <Skeleton className="h-4 w-full mt-2" />
             )}
-          </CardHeader>
+          </Header>
           <CardContent>
             {lessonContent?.exercise.starterCode ? (
                 <CodeEditor value={code} onChange={setCode} />
