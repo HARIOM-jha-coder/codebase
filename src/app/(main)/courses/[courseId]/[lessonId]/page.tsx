@@ -77,7 +77,7 @@ export default function LessonPage({ params }: { params: Promise<{ courseId: str
             setLoading(false);
         });
     }
-  }, [course?.id, lessonInfo?.id, toast]);
+  }, [course?.id, lessonInfo?.id]);
 
 
   if (!course || !lessonInfo || lessonIndex === -1) {
