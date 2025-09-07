@@ -4,17 +4,22 @@ import { Icons } from '@/components/icons';
 
 const generateLessons = (courseTitle: string, count: number) => {
   const lessons = [];
+  const lessonTitles = [
+    'Getting Started', 'Core Concepts', 'Advanced Techniques', 'Building a Project', 'Best Practices',
+    'Syntax and Basic Constructs', 'Data Structures', 'Functions and Modules', 'Object-Oriented Programming', 'Error Handling and Debugging',
+    'DOM Manipulation', 'Events', 'Asynchronous JavaScript', 'ES6+ Features', 'Working with APIs',
+    'Component Basics', 'State and Props', 'Lifecycle Methods', 'Hooks', 'Styling in React',
+    'State Management', 'Middleware', 'Async Actions', 'Redux Toolkit', 'Connecting with React',
+    'Setting up a Server', 'Routing', 'Middleware', 'Working with Databases', 'Deployment',
+    'Framework Introduction', 'Controllers and Routing', 'Services and Dependency Injection', 'Database Integration', 'Authentication',
+    'Data Modeling', 'CRUD Operations', 'Querying Data', 'Indexing and Performance', 'Aggregation Framework',
+    'Relational Database Concepts', 'SQL Fundamentals', 'Advanced Queries', 'Transactions', 'Database Design'
+  ];
+
   for (let i = 1; i <= count; i++) {
     lessons.push({
       id: `${i}`,
-      title: `${courseTitle} - Lesson ${i}: Introduction`,
-      duration: 15 + (i % 5),
-      content: `This is the content for ${courseTitle} lesson ${i}. This lesson will cover the introductory concepts.`,
-      exercise: {
-        problem: `This is the problem for the exercise in lesson ${i}.`,
-        starterCode: `// Your starter code for lesson ${i} goes here.`,
-        solution: `// The solution for lesson ${i} exercise.`,
-      },
+      title: `${lessonTitles[(i - 1) % lessonTitles.length]} - Part ${Math.ceil(i/lessonTitles.length)}`,
     });
   }
   return lessons;

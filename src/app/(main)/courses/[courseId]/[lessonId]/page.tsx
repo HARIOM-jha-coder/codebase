@@ -4,15 +4,20 @@
 import { COURSES } from '@/lib/data';
 import { notFound, useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, ArrowRight, CheckCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle, Loader2 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { CodeEditor } from '@/components/code-editor';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, use } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { useFlow } from '@genkit-ai/next/client';
+import { generateLessonContent } from '@/ai/flows/lesson-generator';
+import type { GenerateLessonContentOutput } from '@/ai/flows/lesson-generator';
+import { Skeleton } from '@/components/ui/skeleton';
+
 
 export default function LessonPage({ params }: { params: { courseId: string; lessonId: string } }) {
   const course = COURSES.find((c) => c.id === params.courseId);
-  const lesson = course?.lessons.find((l) => l.id === params.lessonId);
+  const lessonInfo = course?.lessons.find((l) => l.id === params.lessonId);
   const lessonIndex = course?.lessons.findIndex((l) => l.id === params.lessonId);
   
   const router = useRouter();
@@ -20,7 +25,23 @@ export default function LessonPage({ params }: { params: { courseId: string; les
   const searchParams = useSearchParams();
   const { toast } = useToast();
 
-  const [code, setCode] = useState(lesson?.exercise.starterCode || '');
+  const [code, setCode] = useState('');
+  const [lessonContent, setLessonContent] = useState<GenerateLessonContentOutput | null>(null);
+
+  const [generate, { loading }] = useFlow(generateLessonContent, {
+      onSuccess: (data) => {
+          setLessonContent(data);
+          setCode(data.exercise.starterCode);
+      },
+      onError: (err) => {
+        toast({
+            title: "Error Generating Lesson",
+            description: "There was an issue creating your lesson content. Please try again.",
+            variant: "destructive"
+        });
+        console.error(err);
+      }
+  });
   
   // Lesson completion state
   const completedParam = searchParams.get('completed');
@@ -30,14 +51,22 @@ export default function LessonPage({ params }: { params: { courseId: string; les
     setIsCompleted(completedParam === 'true');
   }, [completedParam]);
 
+  useEffect(() => {
+    if(course && lessonInfo) {
+      generate({courseTitle: course.title, lessonTitle: lessonInfo.title});
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [course?.id, lessonInfo?.id]);
 
-  if (!course || !lesson || lessonIndex === undefined) {
+
+  if (!course || !lessonInfo || lessonIndex === undefined) {
     notFound();
   }
 
   const handleRunCode = () => {
+    if (!lessonContent) return;
     // simple check for simulation
-    const solution = lesson.exercise.solution.trim();
+    const solution = lessonContent.exercise.solution.trim();
     if (code.trim().includes(solution)) {
       toast({
         title: "Correct!",
@@ -64,14 +93,11 @@ export default function LessonPage({ params }: { params: { courseId: string; les
       newSearchParams.set('completed', 'true');
       router.replace(`${pathname}?${newSearchParams.toString()}`);
       
-      // In a real app, you would save this state to a database
-      // For this prototype, we'll use a simple client-side mechanism.
-      // We'll add the completed lesson ID to localStorage
       try {
         const completed = new Set(JSON.parse(localStorage.getItem(`completed_${course.id}`) || '[]'));
-        completed.add(lesson.id);
+        completed.add(lessonInfo.id);
         localStorage.setItem(`completed_${course.id}`, JSON.stringify(Array.from(completed)));
-      } catch (e) {
+      } catch (e) => {
         console.error("Could not update lesson completion status.", e);
       }
     }
@@ -97,13 +123,13 @@ export default function LessonPage({ params }: { params: { courseId: string; les
        <div className="flex items-center justify-between">
         <div>
             <p className="text-sm font-medium text-primary">{course.title}</p>
-            <h1 className="font-headline text-4xl font-bold">{lesson.title}</h1>
+            <h1 className="font-headline text-4xl font-bold">{lessonInfo.title}</h1>
         </div>
         <div className="flex gap-2">
             <Button variant="outline" size="icon" onClick={goToPrevLesson} disabled={lessonIndex === 0}>
                 <ArrowLeft className="h-4 w-4" />
             </Button>
-            <Button variant="outline" size="icon" onClick={goToNextLesson} disabled={lessonIndex === course.lessons.length - 1}>
+            <Button variant="outline" size="icon" onClick={goToNextLesson} disabled={lessonIndex === course.lessons.length - 1 || !isCompleted}>
                 <ArrowRight className="h-4 w-4" />
             </Button>
         </div>
@@ -115,20 +141,42 @@ export default function LessonPage({ params }: { params: { courseId: string; les
             <CardTitle>Lesson Content</CardTitle>
           </CardHeader>
           <CardContent className="prose prose-sm max-w-none text-foreground">
-            <p>{lesson.content}</p>
+             {loading && !lessonContent ? (
+                <div className="space-y-4">
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-[75%]" />
+                  <Skeleton className="h-20 w-full" />
+                  <Skeleton className="h-4 w-full" />
+                  <Skeleton className="h-4 w-[50%]" />
+                </div>
+            ) : (
+                 <p>{lessonContent?.content}</p>
+            )}
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
             <CardTitle>Interactive Exercise</CardTitle>
-            <CardDescription>{lesson.exercise.problem}</CardDescription>
+            {loading && !lessonContent ? (
+                <Skeleton className="h-4 w-full mt-2" />
+            ): (
+                <CardDescription>{lessonContent?.exercise.problem}</CardDescription>
+            )}
           </CardHeader>
           <CardContent>
-            <CodeEditor value={code} onChange={setCode} />
+            {loading && !lessonContent ? (
+                <Skeleton className="h-64 w-full" />
+            ): (
+                <CodeEditor value={code} onChange={setCode} />
+            )}
             <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-between">
-                <Button onClick={handleRunCode} className="bg-accent hover:bg-accent/90 text-accent-foreground">Run Code</Button>
-                <Button onClick={handleMarkAsComplete} variant={isCompleted ? "default" : "outline"} disabled={isCompleted}>
+                <Button onClick={handleRunCode} className="bg-accent hover:bg-accent/90 text-accent-foreground" disabled={loading}>
+                    {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Run Code
+                </Button>
+                <Button onClick={handleMarkAsComplete} variant={isCompleted ? "default" : "outline"} disabled={isCompleted || loading}>
                     {isCompleted ? <><CheckCircle className="mr-2 h-4 w-4"/> Completed</> : "Mark as Complete"}
                 </Button>
             </div>
