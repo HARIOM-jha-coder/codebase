@@ -5,71 +5,66 @@ import { COURSES } from '@/lib/data';
 import { notFound, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { CheckCircle, Circle, Lock, ArrowLeft, MoreVertical, ArrowRight } from 'lucide-react';
-import { useState, useEffect, use } from 'react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { ArrowLeft, MoreVertical, PlayCircle } from 'lucide-react';
+import { use } from 'react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export default function CoursePage({ params }: { params: Promise<{ courseId: string }> }) {
   const { courseId } = use(params);
   const course = COURSES.find((c) => c.id === courseId);
   const router = useRouter();
 
-  const [completedModules, setCompletedModules] = useState(new Set<string>());
-
-  useEffect(() => {
-    // On component mount, load completed lessons from localStorage
-    try {
-      const completed = localStorage.getItem(`completed_modules_${courseId}`);
-      if (completed) {
-        setCompletedModules(new Set(JSON.parse(completed)));
-      }
-    } catch (e) {
-      console.error("Could not load completed modules.", e);
-    }
-  }, [courseId]);
-
   if (!course) {
     notFound();
   }
-
-  const allLessons = course.modules.flatMap(module => module.lessons.map(lesson => lesson.id));
   
   return (
-    <div className="flex flex-col gap-4">
-      <header className="flex items-center justify-between p-4">
+    <div className="flex flex-col gap-8">
+      <header className="flex items-center justify-between">
         <Button variant="ghost" size="icon" onClick={() => router.back()}>
           <ArrowLeft />
         </Button>
-        <h1 className="text-xl font-bold">{course.title}</h1>
+        <div className="flex-1 text-center">
+            <h1 className="font-headline text-3xl font-bold">{course.title}</h1>
+            <p className="text-muted-foreground">{course.description}</p>
+        </div>
         <Button variant="ghost" size="icon">
           <MoreVertical />
         </Button>
       </header>
 
-      <main className="flex flex-col gap-4 px-4 pb-4">
-        {course.modules.map((module, index) => {
-          const isCompleted = completedModules.has(module.id);
-          // For simplicity, we'll just use the first lesson of the first module as the link
-          const firstLesson = course.modules[index]?.lessons[0];
-          if (!firstLesson) return null;
-
-          return (
-            <Link key={module.id} href={`/courses/${course.id}/${firstLesson.id}`} className="block">
-              <Card className="p-4 transition-all hover:shadow-md">
-                <CardContent className="flex items-center gap-4 p-0">
-                  <module.Icon />
-                  <div className="flex-1">
-                    <p className="font-semibold">{module.title}</p>
-                    <p className="text-sm text-muted-foreground">{module.lessons.length} Lessons</p>
-                  </div>
-                  <Button variant="ghost" size="icon">
-                    <ArrowRight />
-                  </Button>
-                </CardContent>
-              </Card>
-            </Link>
-          );
-        })}
+      <main className="flex flex-col gap-4">
+        <Accordion type="single" collapsible className="w-full">
+            {course.modules.map((module) => (
+                <AccordionItem value={module.id} key={module.id}>
+                    <AccordionTrigger>
+                        <div className="flex items-center gap-4">
+                            <module.Icon className="h-10 w-10" />
+                            <div className="text-left">
+                                <p className="font-semibold">{module.title}</p>
+                                <p className="text-sm text-muted-foreground">{module.lessons.length} Lessons</p>
+                            </div>
+                        </div>
+                    </AccordionTrigger>
+                    <AccordionContent>
+                        <ul className="flex flex-col gap-2 pl-14">
+                            {module.lessons.map((lesson) => (
+                                <li key={lesson.id}>
+                                    <Link href={`/courses/${course.id}/${lesson.id}`} className="flex items-center justify-between rounded-md p-2 transition-colors hover:bg-muted">
+                                        <div className="flex items-center gap-3">
+                                             <PlayCircle className="h-5 w-5 text-muted-foreground"/>
+                                             <span>{lesson.title}</span>
+                                        </div>
+                                        <span className="text-sm text-muted-foreground">{lesson.duration} min</span>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </AccordionContent>
+                </AccordionItem>
+            ))}
+        </Accordion>
       </main>
     </div>
   );
