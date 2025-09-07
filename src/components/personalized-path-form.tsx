@@ -64,7 +64,7 @@ export function PersonalizedPathForm() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-6">
             <div className="grid w-full gap-2">
               <Label htmlFor="currentKnowledge">Current Knowledge</Label>
               <Textarea
