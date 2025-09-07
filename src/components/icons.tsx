@@ -70,15 +70,15 @@ export const Icons = {
     </svg>
   ),
   html: (props: React.SVGProps<SVGSVGElement>) => (
-    <svg viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <path d="M10 0 L0 10 L10 110 L50 125 L90 110 L100 10 L90 0 Z" fill="#E34F26"/>
-      <path d="M50 10 L50 115 L82 105 L90 18 L50 10 Z" fill="#F16529"/>
-      <path d="M50 35 L30 35 L28 20 L72 20 L70 35 L50 35 Z" fill="#EBEBEB"/>
-      <path d="M50 50 L32 50 L31 40 L50 40 L50 50 Z" fill="#EBEBEB"/>
+     <svg viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path d="M10 0 L0 10 L10 110 L50 125 L90 110 L100 10 L90 0 Z" fill="#E44D26"/>
+      <path d="M50 115 L50 10 L90 18 L82 105 L50 115 Z" fill="#F16529"/>
+      <path d="M50 35 L28 35 L30 20 L70 20 L68 35 L50 35 Z" fill="#EBEBEB"/>
+      <path d="M50 50 L31 50 L32 40 L50 40 L50 50 Z" fill="#EBEBEB"/>
       <path d="M50 65 L48 65 L46 55 L34 55 L35 68 L50 72 L50 65 Z" fill="#EBEBEB"/>
       <path d="M50 85 L50 92 L40 89 L38 80 L25 80 L26 95 L50 102 L50 85 Z" fill="#EBEBEB"/>
       <path d="M50 35 L70 35 L68 20 L50 20 L50 35 Z" fill="white"/>
-      <path d="M50 50 L69 50 L68 40 L50 40 L50 50 Z" fill="white"/>
+      <path d="M50 50 L68 50 L67 40 L50 40 L50 50 Z" fill="white"/>
       <path d="M50 65 L66 65 L65 55 L50 55 L50 65 Z" fill="white"/>
       <path d="M50 85 L50 92 L60 89 L62 80 L75 80 L74 68 L50 72 L50 85 Z" fill="white"/>
     </svg>
@@ -86,13 +86,13 @@ export const Icons = {
   css: (props: React.SVGProps<SVGSVGElement>) => (
     <svg viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
       <path d="M10 0 L0 10 L10 110 L50 125 L90 110 L100 10 L90 0 Z" fill="#1572B6"/>
-      <path d="M50 10 L50 115 L82 105 L90 18 L50 10 Z" fill="#33A9DC"/>
-      <path d="M50 35 L30 35 L28 20 L72 20 L70 35 L50 35 Z" fill="#EBEBEB"/>
-      <path d="M50 50 L32 50 L31 40 L50 40 L50 50 Z" fill="#EBEBEB"/>
+      <path d="M50 115 L50 10 L90 18 L82 105 L50 115 Z" fill="#33A9DC"/>
+      <path d="M50 35 L28 35 L30 20 L70 20 L68 35 L50 35 Z" fill="#EBEBEB"/>
+      <path d="M50 50 L31 50 L32 40 L50 40 L50 50 Z" fill="#EBEBEB"/>
       <path d="M50 65 L48 65 L46 55 L34 55 L35 68 L50 72 L50 65 Z" fill="#EBEBEB"/>
       <path d="M50 85 L50 92 L40 89 L38 80 L25 80 L26 95 L50 102 L50 85 Z" fill="#EBEBEB"/>
       <path d="M50 35 L70 35 L68 20 L50 20 L50 35 Z" fill="white"/>
-      <path d="M50 50 L69 50 L68 40 L50 40 L50 50 Z" fill="white"/>
+      <path d="M50 50 L68 50 L67 40 L50 40 L50 50 Z" fill="white"/>
       <path d="M50 65 L66 65 L65 55 L50 55 L50 65 Z" fill="white"/>
       <path d="M50 85 L50 92 L60 89 L62 80 L75 80 L74 68 L50 72 L50 85 Z" fill="white"/>
     </svg>

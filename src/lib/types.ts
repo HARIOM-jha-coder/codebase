@@ -18,7 +18,7 @@ export interface Course {
   description: string;
   Icon: LucideIcon | ((props: any) => JSX.Element);
   lessons: Lesson[];
-  category: 'Web' | 'Game' | 'App';
+  category: 'Web' | 'App' | 'Database';
   color?: string;
   image?: string;
 }

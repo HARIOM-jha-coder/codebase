@@ -33,8 +33,7 @@ export const COURSES: Course[] = [
     Icon: Icons.html,
     category: 'Web',
     lessons: generateLessons('HTML', 30),
-    color: '#E34F26',
-    image: 'https://picsum.photos/600/400?random=1'
+    color: '#E44D26',
   },
   {
     id: 'css',
@@ -44,7 +43,6 @@ export const COURSES: Course[] = [
     category: 'Web',
     lessons: generateLessons('CSS', 30),
     color: '#1572B6',
-    image: 'https://picsum.photos/600/400?random=2'
   },
   {
     id: 'javascript',
@@ -54,7 +52,6 @@ export const COURSES: Course[] = [
     category: 'Web',
     lessons: generateLessons('JavaScript', 30),
     color: '#F0DB4F',
-    image: 'https://picsum.photos/600/400?random=3'
   },
   {
     id: 'react',
@@ -64,7 +61,6 @@ export const COURSES: Course[] = [
     category: 'Web',
     lessons: generateLessons('React', 30),
     color: '#61DAFB',
-    image: 'https://picsum.photos/600/400?random=4'
   },
     {
     id: 'vue',
@@ -74,7 +70,6 @@ export const COURSES: Course[] = [
     category: 'Web',
     lessons: generateLessons('Vue.js', 30),
     color: '#4FC08D',
-    image: 'https://picsum.photos/600/400?random=13'
   },
   {
     id: 'redux',
@@ -84,7 +79,6 @@ export const COURSES: Course[] = [
     category: 'Web',
     lessons: generateLessons('Redux', 30),
     color: '#764ABC',
-    image: 'https://picsum.photos/600/400?random=5'
   },
   {
     id: 'node',
@@ -94,7 +88,6 @@ export const COURSES: Course[] = [
     category: 'Web',
     lessons: generateLessons('Node.js', 30),
     color: '#339933',
-    image: 'https://picsum.photos/600/400?random=6'
   },
   {
     id: 'express',
@@ -104,7 +97,6 @@ export const COURSES: Course[] = [
     category: 'Web',
     lessons: generateLessons('Express', 30),
     color: '#000000',
-    image: 'https://picsum.photos/600/400?random=7'
   },
   {
     id: 'nest',
@@ -114,7 +106,6 @@ export const COURSES: Course[] = [
     category: 'Web',
     lessons: generateLessons('NestJS', 30),
     color: '#E0234E',
-    image: 'https://picsum.photos/600/400?random=8'
   },
   {
     id: 'python',
@@ -124,37 +115,33 @@ export const COURSES: Course[] = [
     category: 'App',
     lessons: generateLessons('Python', 30),
     color: '#3776AB',
-    image: 'https://picsum.photos/600/400?random=9'
   },
   {
     id: 'mongodb',
     title: 'MongoDB',
     description: 'Master this popular NoSQL database for modern apps.',
     Icon: Database,
-    category: 'Web',
+    category: 'Database',
     lessons: generateLessons('MongoDB', 30),
     color: '#47A248',
-    image: 'https://picsum.photos/600/400?random=10'
   },
   {
     id: 'postgresql',
     title: 'PostgreSQL',
     description: "The world's most advanced open source relational database.",
     Icon: Icons.postgresql,
-    category: 'Web',
+    category: 'Database',
     lessons: generateLessons('PostgreSQL', 30),
     color: '#336791',
-    image: 'https://picsum.photos/600/400?random=11'
   },
   {
     id: 'ruby',
     title: 'Ruby',
     description: 'A dynamic, open source language focused on simplicity.',
     Icon: Gem,
-    category: 'Web',
+    category: 'App',
     lessons: generateLessons('Ruby', 30),
     color: '#CC342D',
-    image: 'https://picsum.photos/600/400?random=12'
   },
 ];
 

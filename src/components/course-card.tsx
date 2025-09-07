@@ -11,27 +11,13 @@ export function CourseCard({ course }: CourseCardProps) {
   return (
     <Link href={`/courses/${course.id}`}>
       <Card
-        className="relative flex h-48 min-h-full flex-col justify-end overflow-hidden rounded-lg p-6 text-white transition-all hover:scale-105 hover:shadow-lg"
+        className="group flex h-40 flex-col items-center justify-center overflow-hidden rounded-lg p-6 text-card-foreground transition-all hover:scale-105 hover:shadow-lg"
+        style={{ backgroundColor: course.color ? `${course.color}20` : undefined }}
       >
-        {course.image && (
-           <Image
-            src={course.image}
-            alt={course.title}
-            fill
-            className="absolute inset-0 z-0 object-cover"
-            data-ai-hint={`${course.title.toLowerCase()} abstract`}
-          />
-        )}
-        <div
-          className="absolute inset-0 z-10"
-          style={{ backgroundColor: course.color, opacity: 0.6 }}
-        />
-        <div className="relative z-20 flex flex-col justify-end h-full">
-            <course.Icon className="h-10 w-10 mb-2" />
-            <div>
-              <h3 className="font-headline text-xl font-bold">{course.title}</h3>
-            </div>
-        </div>
+        <course.Icon className="h-16 w-16 text-primary transition-transform group-hover:scale-110" style={{color: course.color}}/>
+        <h3 className="mt-4 text-center font-headline text-lg font-bold">
+            {course.title}
+        </h3>
       </Card>
     </Link>
   );
