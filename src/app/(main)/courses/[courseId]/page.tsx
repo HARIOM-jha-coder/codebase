@@ -54,25 +54,23 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
           if (!firstLesson) return null;
 
           return (
-            <Link key={module.id} href={`/courses/${course.id}/${firstLesson.id}`} legacyBehavior>
-              <a className="block">
-                <Card className="p-4 transition-all hover:shadow-md">
-                  <CardContent className="flex items-center gap-4 p-0">
-                    <module.Icon />
-                    <div className="flex-1">
-                      <p className="font-semibold">{module.title}</p>
-                      <p className="text-sm text-muted-foreground">{module.lessons.length} Lessons</p>
-                    </div>
-                    {isCompleted ? (
-                      <CheckCircle className="h-6 w-6 text-blue-500" />
-                    ) : (
-                      // This is a placeholder for not-completed state, as the image does not show one.
-                      // We can add a Circle icon here if needed.
-                      <div className="h-6 w-6" /> 
-                    )}
-                  </CardContent>
-                </Card>
-              </a>
+            <Link key={module.id} href={`/courses/${course.id}/${firstLesson.id}`} className="block">
+              <Card className="p-4 transition-all hover:shadow-md">
+                <CardContent className="flex items-center gap-4 p-0">
+                  <module.Icon />
+                  <div className="flex-1">
+                    <p className="font-semibold">{module.title}</p>
+                    <p className="text-sm text-muted-foreground">{module.lessons.length} Lessons</p>
+                  </div>
+                  {isCompleted ? (
+                    <CheckCircle className="h-6 w-6 text-blue-500" />
+                  ) : (
+                    // This is a placeholder for not-completed state, as the image does not show one.
+                    // We can add a Circle icon here if needed.
+                    <div className="h-6 w-6" /> 
+                  )}
+                </CardContent>
+              </Card>
             </Link>
           );
         })}

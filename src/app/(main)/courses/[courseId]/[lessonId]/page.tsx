@@ -9,7 +9,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { CodeEditor } from '@/components/code-editor';
 import { useState, useEffect, use } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { useFlow } from '@genkit-ai/next/client';
 import { generateLessonContent } from '@/ai/flows/lesson-generator';
 import type { GenerateLessonContentOutput } from '@/ai/flows/lesson-generator';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -31,23 +30,8 @@ export default function LessonPage({ params }: { params: { courseId: string; les
 
   const [code, setCode] = useState('');
   const [lessonContent, setLessonContent] = useState<GenerateLessonContentOutput | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  const [generate, { loading }] = useFlow(generateLessonContent, {
-      onSuccess: (data) => {
-          setLessonContent(data);
-          if (data.exercise?.starterCode) {
-            setCode(data.exercise.starterCode);
-          }
-      },
-      onError: (err) => {
-        toast({
-            title: "Error Generating Lesson",
-            description: "There was an issue creating your lesson content. Please try again.",
-            variant: "destructive"
-        });
-        console.error(err);
-      }
-  });
   
   // Lesson completion state
   const completedParam = searchParams.get('completed');
@@ -59,7 +43,26 @@ export default function LessonPage({ params }: { params: { courseId: string; les
 
   useEffect(() => {
     if(course && lessonInfo) {
-      generate({courseTitle: course.title, lessonTitle: lessonInfo.title});
+      setLoading(true);
+      setLessonContent(null);
+      generateLessonContent({courseTitle: course.title, lessonTitle: lessonInfo.title})
+        .then((data) => {
+            setLessonContent(data);
+            if (data.exercise?.starterCode) {
+              setCode(data.exercise.starterCode);
+            }
+        })
+        .catch((err) => {
+            toast({
+                title: "Error Generating Lesson",
+                description: "There was an issue creating your lesson content. Please try again.",
+                variant: "destructive"
+            });
+            console.error(err);
+        })
+        .finally(() => {
+            setLoading(false);
+        });
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [course?.id, lessonInfo?.id]);
