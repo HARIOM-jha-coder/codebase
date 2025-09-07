@@ -18,12 +18,12 @@ const PersonalizedLearningPathInputSchema = z.object({
   currentKnowledge: z
     .string()
     .describe(
-      'A description of the user\u2019s current knowledge across different web development technologies (HTML, CSS, JS, React, Node, etc.)'
+      'A description of the user’s current knowledge across different web development technologies (HTML, CSS, JS, React, Node, etc.)'
     ),
   exercisePerformance: z
     .string()
     .describe(
-      'A summary of the user\u2019s performance on coding exercises, including areas of strength and weakness.'
+      'A summary of the user’s performance on coding exercises, including areas of strength and weakness.'
     ),
 });
 export type PersonalizedLearningPathInput = z.infer<
@@ -35,7 +35,7 @@ const PersonalizedLearningPathOutputSchema = z.object({
   suggestedPath: z
     .string()
     .describe(
-      'A list of suggested lessons and technologies to learn next, tailored to the user\u2019s current knowledge and performance.'
+      'A list of suggested lessons and technologies to learn next, tailored to the user’s current knowledge and performance.'
     ),
   reasoning: z
     .string()

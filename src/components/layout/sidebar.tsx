@@ -12,16 +12,21 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
-import { Home, Bookmark, Compass, User, Settings, LogOut, Search } from 'lucide-react';
+import { Home, Compass, User, Settings, LogOut, Search, BrainCircuit, CheckSquare, Award } from 'lucide-react';
 import { Icons } from "../icons";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { SidebarInput } from "../ui/sidebar";
 
 const mainNav = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/discover", label: "Discover", icon: Compass },
-  { href: "/bookmarks", label: "Bookmarks", icon: Bookmark },
-  { href: "/profile", label: "Profile", icon: User },
+  { href: "/progress", label: "My Progress", icon: CheckSquare },
+  { href: "/personalized-path", label: "AI Path", icon: BrainCircuit },
+  { href: "/quiz", label: "Quiz", icon: Award },
+];
+
+const secondaryNav = [
+    { href: "/discover", label: "Discover", icon: Compass },
+    { href: "/profile", label: "Profile", icon: User },
 ];
 
 export function AppSidebar() {
@@ -48,6 +53,24 @@ export function AppSidebar() {
         </div>
         <SidebarMenu>
           {mainNav.map((item) => (
+            <SidebarMenuItem key={item.label}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === item.href}
+                tooltip={{ children: item.label, side: 'right' }}
+                className="justify-start"
+              >
+                <Link href={item.href}>
+                  <item.icon />
+                  <span>{item.label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+         <Separator className="my-4" />
+         <SidebarMenu>
+          {secondaryNav.map((item) => (
             <SidebarMenuItem key={item.label}>
               <SidebarMenuButton
                 asChild
