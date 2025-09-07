@@ -2,6 +2,24 @@ import { Dna, Braces, Database, Gem } from 'lucide-react';
 import type { Course, QuizQuestion } from '@/lib/types';
 import { Icons } from '@/components/icons';
 
+const generateLessons = (courseTitle: string, count: number) => {
+  const lessons = [];
+  for (let i = 1; i <= count; i++) {
+    lessons.push({
+      id: `${i}`,
+      title: `${courseTitle} - Lesson ${i}: Introduction`,
+      duration: 15 + (i % 5),
+      content: `This is the content for ${courseTitle} lesson ${i}. This lesson will cover the introductory concepts.`,
+      exercise: {
+        problem: `This is the problem for the exercise in lesson ${i}.`,
+        starterCode: `// Your starter code for lesson ${i} goes here.`,
+        solution: `// The solution for lesson ${i} exercise.`,
+      },
+    });
+  }
+  return lessons;
+};
+
 export const COURSES: Course[] = [
   {
     id: 'html',
@@ -9,30 +27,7 @@ export const COURSES: Course[] = [
     description: 'Learn the fundamental building block of the web.',
     Icon: Icons.html,
     category: 'Web',
-    lessons: [
-      {
-        id: '1',
-        title: 'Introduction to HTML',
-        duration: 15,
-        content: `HTML (HyperText Markup Language) is the standard markup language for documents designed to be displayed in a web browser. It can be assisted by technologies such as Cascading Style Sheets (CSS) and scripting languages such as JavaScript.`,
-        exercise: {
-          problem: 'Create a simple HTML page with a heading and a paragraph.',
-          starterCode: `<!DOCTYPE html>\n<html>\n<head>\n  <title>My First Page</title>\n</head>\n<body>\n\n  <!-- Your code here -->\n\n</body>\n</html>`,
-          solution: `<h1>Hello World</h1>\n<p>This is my first HTML page.</p>`
-        },
-      },
-      {
-        id: '2',
-        title: 'HTML Tags',
-        duration: 25,
-        content: `HTML tags are like keywords which defines that how web browser will format and display the content. With the help of tags, a web browser can distinguish between an HTML content and a simple content.`,
-        exercise: {
-          problem: `Add an unordered list with three items to the body.`,
-          starterCode: `<ul>\n  <!-- Your list items here -->\n</ul>`,
-          solution: `<ul>\n  <li>Item 1</li>\n  <li>Item 2</li>\n  <li>Item 3</li>\n</ul>`
-        },
-      },
-    ],
+    lessons: generateLessons('HTML', 30),
   },
   {
     id: 'css',
@@ -40,19 +35,7 @@ export const COURSES: Course[] = [
     description: 'Style your web pages and bring your designs to life.',
     Icon: Icons.css,
     category: 'Web',
-    lessons: [
-      {
-        id: '1',
-        title: 'Introduction to CSS',
-        duration: 20,
-        content: `Cascading Style Sheets (CSS) is a style sheet language used for describing the presentation of a document written in a markup language like HTML. CSS is a cornerstone technology of the World Wide Web, alongside HTML and JavaScript.`,
-        exercise: {
-          problem: 'Change the background color of the body to lightblue.',
-          starterCode: `<style>\n  body {\n    /* Your CSS here */\n  }\n</style>`,
-          solution: `background-color: lightblue;`
-        },
-      },
-    ],
+    lessons: generateLessons('CSS', 30),
   },
   {
     id: 'javascript',
@@ -60,19 +43,7 @@ export const COURSES: Course[] = [
     description: 'Add interactivity and logic to your applications.',
     Icon: Icons.javascript,
     category: 'Web',
-    lessons: [
-       {
-        id: '1',
-        title: 'Introduction to JavaScript',
-        duration: 30,
-        content: `JavaScript, often abbreviated as JS, is a programming language that conforms to the ECMAScript specification. JavaScript is high-level, often just-in-time compiled, and multi-paradigm. It has curly-bracket syntax, dynamic typing, prototype-based object-orientation, and first-class functions.`,
-        exercise: {
-          problem: `Write a JavaScript function that returns 'Hello, World!'.`,
-          starterCode: `function greet() {\n  // your code here\n}`,
-          solution: `return 'Hello, World!';`
-        },
-      },
-    ],
+    lessons: generateLessons('JavaScript', 30),
   },
   {
     id: 'react',
@@ -80,7 +51,7 @@ export const COURSES: Course[] = [
     description: 'Build powerful user interfaces with this popular library.',
     Icon: Icons.react,
     category: 'Web',
-    lessons: [],
+    lessons: generateLessons('React', 30),
   },
   {
     id: 'redux',
@@ -88,7 +59,7 @@ export const COURSES: Course[] = [
     description: "Manage your application's state with predictability.",
     Icon: Icons.redux,
     category: 'Web',
-    lessons: [],
+    lessons: generateLessons('Redux', 30),
   },
   {
     id: 'node',
@@ -96,7 +67,7 @@ export const COURSES: Course[] = [
     description: 'Build scalable network applications with JavaScript.',
     Icon: Icons.node,
     category: 'Web',
-    lessons: [],
+    lessons: generateLessons('Node.js', 30),
   },
   {
     id: 'express',
@@ -104,7 +75,7 @@ export const COURSES: Course[] = [
     description: 'A minimal and flexible Node.js web application framework.',
     Icon: Icons.express,
     category: 'Web',
-    lessons: [],
+    lessons: generateLessons('Express', 30),
   },
   {
     id: 'nest',
@@ -112,7 +83,7 @@ export const COURSES: Course[] = [
     description: 'A progressive Node.js framework for building efficient, reliable and scalable server-side applications.',
     Icon: Icons.nest,
     category: 'Web',
-    lessons: [],
+    lessons: generateLessons('NestJS', 30),
   },
   {
     id: 'python',
@@ -120,7 +91,7 @@ export const COURSES: Course[] = [
     description: 'A versatile language for web, data science, and more.',
     Icon: Icons.python,
     category: 'App',
-    lessons: [],
+    lessons: generateLessons('Python', 30),
   },
   {
     id: 'mongodb',
@@ -128,7 +99,7 @@ export const COURSES: Course[] = [
     description: 'Master this popular NoSQL database for modern apps.',
     Icon: Database,
     category: 'Web',
-    lessons: [],
+    lessons: generateLessons('MongoDB', 30),
   },
   {
     id: 'postgresql',
@@ -136,7 +107,7 @@ export const COURSES: Course[] = [
     description: "The world's most advanced open source relational database.",
     Icon: Icons.postgresql,
     category: 'Web',
-    lessons: [],
+    lessons: generateLessons('PostgreSQL', 30),
   },
   {
     id: 'ruby',
@@ -144,7 +115,7 @@ export const COURSES: Course[] = [
     description: 'A dynamic, open source language focused on simplicity.',
     Icon: Gem,
     category: 'Web',
-    lessons: [],
+    lessons: generateLessons('Ruby', 30),
   },
 ];
 

@@ -86,7 +86,7 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
                 </Link>
               </li>
             )}) : (
-              <li className="p-6 text-center text-muted-foreground">30 lessons coming soon!</li>
+              <li className="p-6 text-center text-muted-foreground">Lessons coming soon!</li>
             )}
           </ul>
         </CardContent>
