@@ -137,8 +137,8 @@ export default function LessonPage({ params }: { params: { courseId: string; les
         </div>
        </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start">
-        <Card className="lg:sticky lg:top-20">
+      <div className="flex flex-col gap-8">
+        <Card>
           <CardHeader>
             <CardTitle>Lesson Content</CardTitle>
           </CardHeader>
