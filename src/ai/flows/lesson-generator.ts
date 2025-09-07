@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -53,7 +54,7 @@ const lessonGeneratorPrompt = ai.definePrompt({
   name: 'lessonGeneratorPrompt',
   input: {schema: GenerateLessonContentInputSchema},
   output: {schema: GenerateLessonContentOutputSchema},
-  model: googleAI.model('gemini-2.5-flash'),
+  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert curriculum developer for a software engineering learning platform. Your task is to generate the content for a specific lesson within a course.
 
 Generate the lesson content, an interactive exercise, and an estimated duration for the following lesson:
