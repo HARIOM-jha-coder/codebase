@@ -1,5 +1,5 @@
 import { Dna, Braces, Database, Gem } from 'lucide-react';
-import type { Course, LessonModule } from '@/lib/types';
+import type { Course, LessonModule, QuizQuestion } from '@/lib/types';
 import { Icons } from '@/components/icons';
 
 const generateLessons = (moduleId: string, count: number) => {
@@ -8,15 +8,26 @@ const generateLessons = (moduleId: string, count: number) => {
     lessons.push({
       id: `${moduleId}-lesson-${i}`,
       title: `Lesson ${i}`,
-      duration: Math.floor(Math.random() * 16) + 15,
+      duration: 15 + ((i-1) * 3) % 15, // Deterministic duration
     });
   }
   return lessons;
 };
 
 const htmlModules: LessonModule[] = [
-  { id: 'html-1', title: 'Getting Started', Icon: Icons.gettingStarted, lessons: generateLessons('html-1', 4) },
-  { id: 'html-2', title: 'Formatting', Icon: Icons.formatting, lessons: generateLessons('html-2', 5) },
+  { id: 'html-1', title: 'Getting Started', Icon: Icons.gettingStarted, lessons: [
+      {id: 'html-1-lesson-1', title: 'Introduction to HTML', duration: 10},
+      {id: 'html-1-lesson-2', title: 'Basic HTML Structure', duration: 15},
+      {id: 'html-1-lesson-3', title: 'HTML Tags and Elements', duration: 20},
+      {id: 'html-1-lesson-4', title: 'Best Practices', duration: 15},
+  ] },
+  { id: 'html-2', title: 'Formatting', Icon: Icons.formatting, lessons: [
+        {id: 'html-2-lesson-1', title: 'Text Formatting', duration: 15},
+        {id: 'html-2-lesson-2', title: 'Lists (Ordered & Unordered)', duration: 18},
+        {id: 'html-2-lesson-3', title: 'Links and Anchors', duration: 20},
+        {id: 'html-2-lesson-4', title: 'Quotations and Citations', duration: 12},
+        {id: 'html-2-lesson-5', title: 'Code and Preformatted Text', duration: 15},
+  ] },
   { id: 'html-3', title: 'Attributes', Icon: Icons.attributes, lessons: generateLessons('html-3', 6) },
   { id: 'html-4', title: 'Elements', Icon: Icons.elements, lessons: generateLessons('html-4', 4) },
   { id: 'html-5', title: 'Layout', Icon: Icons.layout, lessons: generateLessons('html-5', 5) },
@@ -34,7 +45,7 @@ const createGenericModules = (courseId: string, moduleCount: number): LessonModu
       id: moduleId,
       title: titles[(i-1)%titles.length],
       Icon: icons[(i-1)%icons.length],
-      lessons: generateLessons(moduleId, Math.floor(Math.random() * 3) + 4),
+      lessons: generateLessons(moduleId, 5), // Deterministic lesson count
     });
   }
   return modules;
