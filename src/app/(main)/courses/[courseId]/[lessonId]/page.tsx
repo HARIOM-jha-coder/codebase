@@ -15,6 +15,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { Lesson } from '@/lib/types';
+import { LoadingOverlay } from '@/components/loading-overlay';
 
 
 export default function LessonPage({ params }: { params: Promise<{ courseId: string; lessonId: string }> }) {
@@ -130,6 +131,7 @@ export default function LessonPage({ params }: { params: Promise<{ courseId: str
 
   return (
     <div className="flex flex-col gap-8">
+       {loading && <LoadingOverlay />}
        <div className="flex items-center justify-between">
         <div>
             <p className="text-sm font-medium text-primary">{course.title}</p>
@@ -151,7 +153,9 @@ export default function LessonPage({ params }: { params: Promise<{ courseId: str
             <CardTitle>Lesson Content</CardTitle>
           </CardHeader>
           <CardContent className="prose prose-sm dark:prose-invert max-w-none prose-pre:bg-muted prose-pre:text-foreground">
-             {loading && !lessonContent ? (
+             {lessonContent?.content ? (
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{lessonContent.content}</ReactMarkdown>
+            ) : (
                 <div className="space-y-4">
                   <Skeleton className="h-4 w-full" />
                   <Skeleton className="h-4 w-full" />
@@ -160,8 +164,6 @@ export default function LessonPage({ params }: { params: Promise<{ courseId: str
                   <Skeleton className="h-4 w-full" />
                   <Skeleton className="h-4 w-[50%]" />
                 </div>
-            ) : (
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{lessonContent?.content ?? ''}</ReactMarkdown>
             )}
           </CardContent>
         </Card>
@@ -169,17 +171,17 @@ export default function LessonPage({ params }: { params: Promise<{ courseId: str
         <Card>
           <CardHeader>
             <CardTitle>Interactive Exercise</CardTitle>
-            {loading && !lessonContent ? (
-                <Skeleton className="h-4 w-full mt-2" />
+            {lessonContent?.exercise.problem ? (
+                <CardDescription>{lessonContent.exercise.problem}</CardDescription>
             ): (
-                <CardDescription>{lessonContent?.exercise.problem}</CardDescription>
+                <Skeleton className="h-4 w-full mt-2" />
             )}
           </CardHeader>
           <CardContent>
-            {loading && !lessonContent ? (
-                <Skeleton className="h-64 w-full" />
-            ): (
+            {lessonContent?.exercise.starterCode ? (
                 <CodeEditor value={code} onChange={setCode} />
+            ): (
+                <Skeleton className="h-64 w-full" />
             )}
             <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-between">
                 <Button onClick={handleRunCode} className="bg-accent hover:bg-accent/90 text-accent-foreground" disabled={loading}>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useFlow } from "@genkit-ai/next/client";
@@ -10,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { BrainCircuit, Lightbulb, Loader2 } from "lucide-react";
+import { LoadingOverlay } from "./loading-overlay";
 
 const formSchema = z.object({
   currentKnowledge: z.string().min(20, "Please describe your knowledge in more detail."),
@@ -56,6 +58,7 @@ export function PersonalizedPathForm() {
 
   return (
     <div className="mx-auto max-w-4xl">
+      {loading && <LoadingOverlay />}
       <Card>
         <CardHeader>
           <CardTitle className="font-headline text-2xl">Describe Your Skills</CardTitle>
@@ -94,18 +97,6 @@ export function PersonalizedPathForm() {
           </form>
         </CardContent>
       </Card>
-
-      {loading && (
-        <Card className="mt-8">
-            <CardContent className="pt-6">
-                <div className="flex flex-col items-center justify-center gap-4 text-center">
-                    <Loader2 className="h-10 w-10 animate-spin text-primary" />
-                    <p className="font-medium">Generating your personalized path...</p>
-                    <p className="text-sm text-muted-foreground">Our AI is crafting the perfect next steps for you.</p>
-                </div>
-            </CardContent>
-        </Card>
-      )}
 
       {data && (
         <div className="mt-8 space-y-8">
