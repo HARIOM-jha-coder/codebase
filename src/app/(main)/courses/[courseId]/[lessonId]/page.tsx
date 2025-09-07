@@ -17,11 +17,12 @@ import remarkGfm from 'remark-gfm';
 import type { Lesson } from '@/lib/types';
 
 
-export default function LessonPage({ params }: { params: { courseId: string; lessonId: string } }) {
-  const course = COURSES.find((c) => c.id === params.courseId);
+export default function LessonPage({ params }: { params: Promise<{ courseId: string; lessonId: string }> }) {
+  const { courseId, lessonId } = use(params);
+  const course = COURSES.find((c) => c.id === courseId);
   const allLessons = course?.modules.flatMap(m => m.lessons) ?? [];
-  const lessonInfo = allLessons.find(l => l.id === params.lessonId);
-  const lessonIndex = allLessons.findIndex(l => l.id === params.lessonId);
+  const lessonInfo = allLessons.find(l => l.id === lessonId);
+  const lessonIndex = allLessons.findIndex(l => l.id === lessonId);
   
   const router = useRouter();
   const pathname = usePathname();
