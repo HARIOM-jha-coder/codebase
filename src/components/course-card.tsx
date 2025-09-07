@@ -17,7 +17,7 @@ export function CourseCard({ course }: CourseCardProps) {
   return (
     <Card className="flex h-full flex-col transition-all hover:shadow-lg">
       <CardHeader className="flex flex-row items-center gap-4">
-        <course.Icon className="h-10 w-10 text-primary" />
+        <course.Icon className="h-16 w-16" />
         <div>
           <CardTitle className="font-headline text-xl">{course.title}</CardTitle>
           <CardDescription>{course.description}</CardDescription>

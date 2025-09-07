@@ -1,4 +1,4 @@
-import { CodeXml, Dna, Braces, Database, Gem } from 'lucide-react';
+import { Dna, Braces, Database, Gem } from 'lucide-react';
 import type { Course, QuizQuestion } from '@/lib/types';
 import { Icons } from '@/components/icons';
 
@@ -7,7 +7,7 @@ export const COURSES: Course[] = [
     id: 'html',
     title: 'HTML',
     description: 'Learn the fundamental building block of the web.',
-    Icon: CodeXml,
+    Icon: Icons.html,
     category: 'Web',
     lessons: [
       {
@@ -38,7 +38,7 @@ export const COURSES: Course[] = [
     id: 'css',
     title: 'CSS',
     description: 'Style your web pages and bring your designs to life.',
-    Icon: Dna,
+    Icon: Icons.css,
     category: 'Web',
     lessons: [
       {
@@ -58,7 +58,7 @@ export const COURSES: Course[] = [
     id: 'javascript',
     title: 'JavaScript',
     description: 'Add interactivity and logic to your applications.',
-    Icon: Braces,
+    Icon: Icons.javascript,
     category: 'Web',
     lessons: [
        {

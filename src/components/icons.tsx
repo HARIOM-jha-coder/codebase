@@ -69,4 +69,38 @@ export const Icons = {
         <path d="M12 12v8"/>
     </svg>
   ),
+  html: (props: React.SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path d="M10 0 L0 10 L10 110 L50 125 L90 110 L100 10 L90 0 Z" fill="#E34F26"/>
+      <path d="M50 10 L50 115 L82 105 L90 18 L50 10 Z" fill="#F16529"/>
+      <path d="M50 35 L30 35 L28 20 L72 20 L70 35 L50 35 Z" fill="#EBEBEB"/>
+      <path d="M50 50 L32 50 L31 40 L50 40 L50 50 Z" fill="#EBEBEB"/>
+      <path d="M50 65 L48 65 L46 55 L34 55 L35 68 L50 72 L50 65 Z" fill="#EBEBEB"/>
+      <path d="M50 85 L50 92 L40 89 L38 80 L25 80 L26 95 L50 102 L50 85 Z" fill="#EBEBEB"/>
+      <path d="M50 35 L70 35 L68 20 L50 20 L50 35 Z" fill="white"/>
+      <path d="M50 50 L69 50 L68 40 L50 40 L50 50 Z" fill="white"/>
+      <path d="M50 65 L66 65 L65 55 L50 55 L50 65 Z" fill="white"/>
+      <path d="M50 85 L50 92 L60 89 L62 80 L75 80 L74 68 L50 72 L50 85 Z" fill="white"/>
+    </svg>
+  ),
+  css: (props: React.SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path d="M10 0 L0 10 L10 110 L50 125 L90 110 L100 10 L90 0 Z" fill="#1572B6"/>
+      <path d="M50 10 L50 115 L82 105 L90 18 L50 10 Z" fill="#33A9DC"/>
+      <path d="M50 35 L30 35 L28 20 L72 20 L70 35 L50 35 Z" fill="#EBEBEB"/>
+      <path d="M50 50 L32 50 L31 40 L50 40 L50 50 Z" fill="#EBEBEB"/>
+      <path d="M50 65 L48 65 L46 55 L34 55 L35 68 L50 72 L50 65 Z" fill="#EBEBEB"/>
+      <path d="M50 85 L50 92 L40 89 L38 80 L25 80 L26 95 L50 102 L50 85 Z" fill="#EBEBEB"/>
+      <path d="M50 35 L70 35 L68 20 L50 20 L50 35 Z" fill="white"/>
+      <path d="M50 50 L69 50 L68 40 L50 40 L50 50 Z" fill="white"/>
+      <path d="M50 65 L66 65 L65 55 L50 55 L50 65 Z" fill="white"/>
+      <path d="M50 85 L50 92 L60 89 L62 80 L75 80 L74 68 L50 72 L50 85 Z" fill="white"/>
+    </svg>
+  ),
+  javascript: (props: React.SVGProps<SVGSVGElement>) => (
+     <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <rect width="100" height="100" fill="#f0db4f"/>
+      <path d="M32.33,74.33c1.43,2.2,3.63,3.8,6.5,3.8,2.5,0,4.23-1.03,4.23-2.53,0-1.8-1.2-2.3-3.3-3.33l-1.3-.6c-3.1-1.4-5.2-3.1-5.2-6.6,0-3.6,2.6-6.4,7.1-6.4,3.2,0,5.4,1,6.9,3.6l-3.3,2.1c-.8-1.4-2-2.2-3.6-2.2s-2.67.9-2.67,2.1c0,1.4,1,1.9,2.8,2.77l1.3.63c3.8,1.8,5.9,3.5,5.9,7.2,0,4.6-3.3,7.1-8.1,7.1-4.2,0-7.2-1.9-8.7-4.6Zm22.9-1.2c1.7,2.8,4.3,4.6,7.9,4.6,4.2,0,6.5-2.5,6.5-5.3,0-3.9-3-5.2-6.5-5.2h-3v-3.7h2.8c2.8,0,5.1-1.1,5.1-4.1,0-2.3-1.6-3.7-4.3-3.7-2.6,0-4.4,1.3-5.3,3.4l-3.4-2.1c1.8-3.4,5.1-5.4,9.5-5.4,5.5,0,8.8,3.2,8.8,7.9,0,3.7-2.1,6.3-5.5,7.2v.1c3.9,1,6.5,3.8,6.5,8.1,0,5.3-4,8.9-10.4,8.9-5.6,0-9.2-2.9-10.9-6.3Z" fill="#323330"/>
+    </svg>
+  ),
 };
